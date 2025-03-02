@@ -19,15 +19,15 @@ Create a new private/auth protected SearXNG instance with a VPN for better priva
 - Get searxng-vpn-docker
   ```sh
   cd /usr/local
-  git clone https://github.com/mrwazaby/searxng-vpn-docker.git
+  git clone https://codeberg.org/wazaby/searxng-vpn-docker.git
   cd searxng-vpn-docker
   ```
 - Generate three secrets keys `openssl rand -hex 32` for `JWT_SECRET`, `ENCRYPTION_KEY` and `SESSION_SECRET`
 - Create the `.env` file (`cp .env.example .env`) and edit it to set the variables
 - To configure the VPN section refer to the [gluetun documentation](https://github.com/qdm12/gluetun-wiki/blob/main/setup/readme.md#setup)
-- Edit the [searxng/settings.yml](https://github.com/mrwazaby/searxng-vpn-docker/blob/master/searxng/settings.yml) file according to your need
+- Edit the [searxng/settings.yml](https://codeberg.org/wazaby/searxng-vpn-docker/src/branch/main/searxng/settings.yml) file according to your need
 - Generate passwords for yout Authelia users `docker run -it authelia/authelia:latest authelia crypto hash generate argon2`
-- Copy the user config [example file](https://github.com/mrwazaby/searxng-vpn-docker/blob/master/users_database.yml.example) into authelia/config and edit it according to your needs
+- Copy the user config [example file](https://codeberg.org/wazaby/searxng-vpn-docker/src/branch/main/users_database.yml.example) into authelia/config and edit it according to your needs
 - Check everything is working: `docker compose up`
 - Run SearXNG in the background: `docker compose up -d`
 
